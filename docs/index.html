@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d16">
+  <title>Neon Motion</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">✧</span><h1>Neon <span>/</span> Motion</h1></div>
+    <nav aria-label="Stage mode">
+      <button id="demo" aria-pressed="true">Demo</button>
+      <button id="camera" aria-pressed="false">Use camera</button>
+      <button id="record" class="record"><span aria-hidden="true">●</span> Record</button>
+    </nav>
+  </header>
+  <div class="workspace">
+    <section class="stage-card" aria-labelledby="stage-title">
+      <div class="stage-head"><h2 id="stage-title">Stage</h2><span id="source" class="source">◆ Demo</span></div>
+      <div class="stage">
+        <video id="camera-video" muted playsinline autoplay aria-hidden="true"></video>
+        <canvas id="stage" width="960" height="540" aria-label="Neon drawing stage. Drag in Demo mode to draw."></canvas>
+      </div>
+      <div class="stage-foot">
+        <div id="touch-tools" class="touch-tools" role="group" aria-label="Demo tools">
+          <button data-tool="draw" aria-pressed="true">Draw</button>
+          <button data-tool="erase" aria-pressed="false">Erase</button>
+          <button data-tool="burst" aria-pressed="false">Burst</button>
+        </div>
+        <output id="hands" hidden>0 / 2 hands</output>
+        <output id="color-feedback" hidden></output>
+        <output id="fps" aria-label="Display frames per second">— FPS</output>
+        <button id="clear" class="clear">Clear</button>
+      </div>
+      <p id="status" class="status" role="status">Drag to draw, or turn on your camera.</p>
+      <div id="export" class="export" hidden>
+        <span>Recording ready</span>
+        <button id="share" hidden>Share video</button>
+        <a id="save">Download video</a>
+      </div>
+    </section>
+    <aside class="controls" aria-labelledby="controls-title">
+      <h2 id="controls-title">Effect controls</h2>
+      <div id="sliders"></div>
+      <div class="palette-head"><h3>Trail color</h3><output id="color-name">Rainbow</output></div>
+      <div id="palette" class="palette" role="group" aria-label="Trail color"></div>
+      <div class="gestures">
+        <h3>Camera gestures</h3>
+        <dl>
+          <div><dt>Draw</dt><dd>Pinch thumb and index</dd></div>
+          <div><dt>Erase</dt><dd>Move your index + middle fingers</dd></div>
+          <div><dt>Burst</dt><dd>Open your palm</dd></div>
+          <div><dt>Color</dt><dd>Hold the pose for 1 second</dd></div>
+        </dl>
+        <p class="gesture-hint">For <strong>2</strong>, spread your thumb and index. Use both hands for <strong>6</strong> and <strong>7</strong>, or use thumb + pinky for <strong>6</strong> and index + pinky for <strong>7</strong>.</p>
+        <label class="gesture-setting"><input id="hand-colors" type="checkbox" checked> Color gestures</label>
+      </div>
+    </aside>
+  </div>
+  <footer><a href="./LICENSE.txt">MIT license</a></footer>
+</main>
+</body>
+</html>

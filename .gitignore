@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+neon-motion-*.mp4
+neon-motion-*.avi
+neon-motion-*.webm
